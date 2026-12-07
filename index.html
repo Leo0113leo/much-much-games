@@ -54,7 +54,15 @@ const categories=[
 ];
 // Real, individually checked game entries will be added in the next build.
 // Each entry will use: {title,category,url,embedUrl,description}
-const games=[];
+const games=[
+  {
+    title:"Basket Random",
+    category:"Sports",
+    url:"https://www.kongregate.com/en/games/rhminteractive/basket-random",
+    embedUrl:"https://www.kongregate.com/en/games/rhminteractive/basket-random",
+    description:"Fun basketball game"
+  }
+];
 let currentGame=null, activeCategory="All";
 const $=id=>document.getElementById(id);
 const favorites=new Set(JSON.parse(localStorage.getItem("mmg-favorites")||"[]"));

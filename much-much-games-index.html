@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Much Much Games — Arcade in Space</title>
+<style>
+:root{--ink:#f7f3ff;--muted:#b9b1d5;--panel:rgba(18,13,47,.78);--line:rgba(185,157,255,.28);--pink:#ff63dc;--cyan:#57e8ff}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);font-family:system-ui,Arial,sans-serif;background:#08051b;min-height:100vh;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;z-index:-2;background:radial-gradient(ellipse at 20% 20%,#432078 0,transparent 38%),radial-gradient(ellipse at 80% 15%,#102e70 0,transparent 34%),radial-gradient(ellipse at 60% 90%,#39105b 0,transparent 42%),linear-gradient(135deg,#070416,#0d0a2d 55%,#05091c)}
+body:after{content:"";position:fixed;inset:0;z-index:-1;opacity:.5;background-image:radial-gradient(2px 2px at 10% 20%,white 98%,transparent),radial-gradient(1px 1px at 70% 30%,white 98%,transparent),radial-gradient(2px 2px at 35% 75%,#b8eaff 98%,transparent),radial-gradient(1px 1px at 90% 80%,white 98%,transparent),radial-gradient(1px 1px at 50% 10%,white 98%,transparent);background-size:190px 170px}
+header{max-width:1180px;margin:auto;padding:22px 20px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.logo{font-weight:1000;letter-spacing:.04em;font-size:clamp(1.15rem,3vw,1.8rem);text-shadow:0 0 18px #bd69ff}.logo span{color:var(--cyan)}
+nav{display:flex;gap:10px;flex-wrap:wrap}button,.navlink{font:inherit;color:var(--ink);border:1px solid var(--line);background:#211747;border-radius:12px;padding:10px 14px;cursor:pointer;text-decoration:none}button:hover,.navlink:hover{border-color:var(--cyan);box-shadow:0 0 18px #4de8ff44}
+main{max-width:1180px;margin:auto;padding:10px 20px 70px}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:24px;padding:30px 0 42px}
+.eyebrow{color:var(--cyan);font-weight:800;letter-spacing:.18em;text-transform:uppercase;font-size:.78rem}
+h1{font-size:clamp(2.5rem,7vw,5.4rem);line-height:.95;margin:12px 0 18px;text-shadow:0 0 26px #a54cff88}
+h1 span{color:var(--pink)}.sub{color:var(--muted);max-width:580px;line-height:1.6}
+.machine-wrap{display:grid;place-items:center;min-height:290px;position:relative}
+.machine{width:min(290px,75vw);padding:16px;border:4px solid #a66aff;border-radius:24px;background:linear-gradient(145deg,#352064,#100d2c);box-shadow:0 0 25px #b45bff,0 0 80px #6e42ff55;transform:rotate(2deg)}
+.machine-screen{height:145px;border:5px solid #29134f;border-radius:12px;background:radial-gradient(circle at 50% 45%,#ff76e7,#7c4dff 40%,#101c58 75%);display:grid;place-items:center;font-size:2.7rem;text-shadow:0 0 18px white}
+.machine-name{text-align:center;font-weight:1000;letter-spacing:.13em;margin:12px 0;color:#fff}.controls{display:flex;justify-content:center;gap:12px}.controls i{width:17px;height:17px;border-radius:50%;background:var(--cyan);box-shadow:0 0 12px var(--cyan)}.controls i:nth-child(2){background:var(--pink);box-shadow:0 0 12px var(--pink)}
+.searchrow{display:flex;gap:10px;margin:4px 0 24px}.searchrow input{flex:1;min-width:0;padding:14px 16px;border-radius:14px;border:1px solid var(--line);background:#100d2b;color:white;font:inherit;outline:none}.searchrow input:focus{border-color:var(--cyan)}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:28px 0 14px}.section-head h2{margin:0;font-size:1.5rem}.muted{color:var(--muted);font-size:.9rem}
+.categories{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.category{padding:18px;text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:16px}.category strong{display:block;font-size:1.05rem;margin-bottom:4px}.category small{color:var(--muted)}
+.panel{padding:22px;background:var(--panel);border:1px solid var(--line);border-radius:18px}
+.empty{text-align:center;padding:28px 12px;color:var(--muted)}.empty b{display:block;color:white;font-size:1.1rem;margin-bottom:7px}
+#gameView{display:none}.gamebar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}.gameframe{width:100%;height:min(68vh,650px);border:1px solid var(--line);border-radius:16px;background:#05040d}.fallback{color:var(--muted);line-height:1.5}
+footer{text-align:center;color:#9e96bd;padding:28px 12px;font-size:.85rem}
+@media(max-width:760px){.hero{grid-template-columns:1fr;text-align:center;padding-top:20px}.sub{margin:auto}.machine-wrap{min-height:250px}.categories{grid-template-columns:repeat(2,1fr)}header{align-items:flex-start;flex-direction:column}.searchrow{flex-wrap:wrap}.searchrow button{flex:1}}
+@media(max-width:420px){.categories{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class="logo">MUCH MUCH <span>GAMES</span></div><nav><button id="homeBtn">Home</button><button id="favoritesBtn">♡ Favorites <span id="favCount">0</span></button></nav></header>
+<main>
+<section id="homeView">
+<div class="hero"><div><div class="eyebrow">Your next level starts here</div><h1>PLAY BIG.<br><span>EXPLORE</span> THE GALAXY.</h1><p class="sub">A universe full of games is coming. Search, discover your favorite categories, and build your own arcade collection.</p></div>
+<div class="machine-wrap"><div class="machine"><div class="machine-screen">👾 🚀 ⭐</div><div class="machine-name">MUCH MUCH</div><div class="controls"><i></i><i></i><i></i></div></div></div></div>
+<div class="searchrow"><input id="search" type="search" placeholder="Search games..." aria-label="Search games"><button id="clearSearch">Clear</button></div>
+<div class="section-head"><h2>Explore categories</h2><span class="muted">500-game goal</span></div>
+<div class="categories" id="categories"></div>
+<div class="section-head"><h2 id="listTitle">Featured games</h2><span class="muted" id="gameCount">0 games added so far</span></div>
+<div class="panel" id="gameList"><div class="empty"><b>The arcade is powering up!</b>Next, we'll add real game pages and check which games can safely play inside this website.</div></div>
+</section>
+<section id="gameView"><div class="gamebar"><button id="backBtn">← Back</button><h2 id="gameTitle">Game</h2></div><iframe class="gameframe" id="gameFrame" title="Game player" allow="fullscreen; gamepad" referrerpolicy="no-referrer"></iframe><p class="fallback">If the game does not appear, the game's website may block embedding. Use its official play page instead. Never enter personal information on a game site.</p><button id="openExternal">Open official game page</button></section>
+</main>
+<footer>Much Much Games · A galaxy of games, one arcade at a time.</footer>
+<script>
+const categories=[
+["🏆","Sports","100 games planned"],["✨","Arcade Shooters","75 games planned"],["🚗","Vehicle","75 games planned"],
+["🗺️","Adventure","100 games planned"],["🏁","Racing","75 games planned"],["🎮","2 Player","75 games planned"]
+];
+// Real, individually checked game entries will be added in the next build.
+// Each entry will use: {title,category,url,embedUrl,description}
+const games=[];
+let currentGame=null, activeCategory="All";
+const $=id=>document.getElementById(id);
+const favorites=new Set(JSON.parse(localStorage.getItem("mmg-favorites")||"[]"));
+function saveFavorites(){localStorage.setItem("mmg-favorites",JSON.stringify([...favorites]));$("favCount").textContent=favorites.size}
+function renderCategories(){$("categories").innerHTML=categories.map(([icon,name,count])=>`<button class="category" data-category="${name}"><strong>${icon} ${name}</strong><small>${count}</small></button>`).join("");document.querySelectorAll(".category").forEach(b=>b.onclick=()=>{activeCategory=b.dataset.category;renderGames()})}
+function renderGames(){const query=$("search").value.trim().toLowerCase();let shown=games.filter(g=>(activeCategory==="All"||g.category===activeCategory)&&g.title.toLowerCase().includes(query));$("listTitle").textContent=activeCategory==="All"?"Featured games":activeCategory;$("gameCount").textContent=`${shown.length} games shown · ${games.length} added`;if(!shown.length){$("gameList").innerHTML='<div class="empty"><b>No games here yet.</b>We will fill this category with real game links as we build the library.</div>';return}
+$("gameList").innerHTML=shown.map(g=>`<div style="display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px;border-bottom:1px solid var(--line)"><button class="play" data-title="${g.title}" style="text-align:left;flex:1">${g.title}<small style="display:block;color:var(--muted)">${g.category}</small></button><button class="fav" data-title="${g.title}" aria-label="Toggle favorite">${favorites.has(g.title)?"♥":"♡"}</button></div>`).join("");document.querySelectorAll(".play").forEach(b=>b.onclick=()=>openGame(games.find(g=>g.title===b.dataset.title)));document.querySelectorAll(".fav").forEach(b=>b.onclick=()=>toggleFavorite(b.dataset.title))}
+function toggleFavorite(title){favorites.has(title)?favorites.delete(title):favorites.add(title);saveFavorites();renderGames()}
+function openGame(game){if(!game)return;currentGame=game;$("homeView").style.display="none";$("gameView").style.display="block";$("gameTitle").textContent=game.title;$("gameFrame").src=game.embedUrl||game.url;$("openExternal").onclick=()=>window.open(game.url,"_blank","noopener,noreferrer");window.scrollTo(0,0)}
+function home(){ $("gameFrame").src="about:blank";$("gameView").style.display="none";$("homeView").style.display="block";activeCategory="All";renderGames()}
+$("backBtn").onclick=home;$("homeBtn").onclick=home;$("clearSearch").onclick=()=>{$("search").value="";activeCategory="All";renderGames()};$("search").addEventListener("input",renderGames);
+$("favoritesBtn").onclick=()=>{activeCategory="Favorites";const saved=games.filter(g=>favorites.has(g.title));$("homeView").style.display="block";$("gameView").style.display="none";$("listTitle").textContent="Your favorites";$("gameCount").textContent=`${saved.length} saved`;if(!saved.length){$("gameList").innerHTML='<div class="empty"><b>No favorites saved yet.</b>Tap the heart beside a game to save it here.</div>';return}$("gameList").innerHTML=saved.map(g=>`<div style="padding:12px;border-bottom:1px solid var(--line)"><button class="play" data-title="${g.title}">${g.title}</button></div>`).join("");document.querySelectorAll(".play").forEach(b=>b.onclick=()=>openGame(saved.find(g=>g.title===b.dataset.title)))};
+renderCategories();saveFavorites();renderGames();
+</script>
+</body></html>
